@@ -7,8 +7,25 @@ section{background:radial-gradient(circle at 95% 0,#295951,transparent 48%),#122
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}section{padding:21px}#search{flex-wrap:wrap}#q{flex-basis:75%}#search button:not(#suggest button){flex:1;padding:12px 4px}#open{white-space:nowrap;min-width:110px}#clear{margin-left:0}}
 @media(max-width:535px){.grid{grid-template-columns:1fr;gap:10px}article{padding:16px}article p{margin:9px 0}header small{letter-spacing:0}section{padding:17px}#search{gap:5px}#search button{font-size:13px}nav button{font-size:12px;padding:6px 9px}.memo input{width:120px}.memo{padding:15px}.memo .line{gap:5px}#search svg{margin-left:2px}#open{min-width:96px}}
 @media(max-width:850px){#search{display:grid;grid-template-columns:1fr 1fr 1.45fr}#search svg{position:absolute;left:10px;top:20px}#q{grid-column:1/-1;padding-left:40px}#search>button{padding:12px 1px!important;min-width:0;white-space:nowrap}}
+#theme{border:1px solid #bccfc1;background:#e3ebdd;padding:8px 14px;border-radius:22px}
+body{background:#eef0e5}article,.memo{background:#fbfbf3}
+html.dark{color-scheme:dark;background:#101b19}
+.dark body{background:#101b19;color:#ecf1e4}
+.dark header svg{fill:#c8f36b}
+.dark #theme,.dark article,.dark .memo{background:#1b2c28;border-color:#344b42}
+.dark section{border:1px solid #35594b;background:radial-gradient(circle at 95% 0,#245146,transparent 58%),#15332e}
+.dark #search,.dark input,.dark textarea,.dark #suggest,.dark #suggest button{background:#101f1c;color:#eff5e9;border-color:#456256}
+.dark #search{box-shadow:inset 0 0 0 1px #4b6a5e}
+.dark input::placeholder,.dark textarea::placeholder{color:#a3b9ae}
+.dark article h2{color:#eff5e9!important}
+.dark article p,.dark article .top,.dark small,.dark footer{color:#b1c8be}
+.dark #google,.dark #gemini,.dark .links a,.dark #suggest button:hover,.dark #suggest button:focus{background:#304b42;color:#eff6ee}
+.dark .links a:first-child{background:#365e50;color:#e6ffc8}
+.dark #open,.dark #save{color:#122f2e}
+.dark #theme:hover,.dark #google:hover,.dark #gemini:hover,.dark .links a:hover{background:#456b5c}
 </style>
-<main><header><strong><svg width="34" height="30" viewBox="0 0 34 30" fill="#21453d" aria-hidden="true"><circle cx="5" cy="9" r="4"/><circle cx="15" cy="9" r="4"/><circle cx="25" cy="9" r="4"/><circle cx="5" cy="20" r="4"/><circle cx="15" cy="20" r="4"/><circle cx="25" cy="20" r="4" fill="#84b432"/></svg> Healing Arty</strong><small>FIELD SCOUT</small></header>
+<script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('lens-theme')!=='light')}catch{document.documentElement.classList.add('dark')}</script>
+<main><header><strong><svg width="34" height="30" viewBox="0 0 34 30" fill="#21453d" aria-hidden="true"><circle cx="5" cy="9" r="4"/><circle cx="15" cy="9" r="4"/><circle cx="25" cy="9" r="4"/><circle cx="5" cy="20" r="4"/><circle cx="15" cy="20" r="4"/><circle cx="25" cy="20" r="4" fill="#84b432"/></svg> Healing Arty</strong><button type="button" id="theme">☀ 밝게</button></header>
 <section><h1>LOCAL <span>6</span> LENS</h1><p>한 번 입력하고 여섯 곳에서 찾아보세요. 인터넷 연결이 필요합니다.<br>검색 결과는 사용 중인 웹 브라우저의 새 탭에서 열립니다.</p>
 <div id="search" class="line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
 <input id="q" type="search" maxlength="300" autocomplete="off" aria-label="검색어" placeholder="지역, 장소 또는 키워드"><button id="google">Google</button><button id="gemini" title="검색어 복사 후 Gemini 열기">✦ Gemini</button><button id="open">6곳 열기 ↗</button><div id="suggest" hidden></div></div>
@@ -21,6 +38,9 @@ const $=id=>document.getElementById(id),q=$('q'),s=$('suggest'),statusBox=$('sta
 function warn(){$('local').textContent='브라우저 저장을 사용할 수 없습니다. 메모를 TXT로 저장해 주세요.'}
 function read(k,d){try{return localStorage.getItem(k)??d}catch{warn();return d}}
 function write(k,v){try{localStorage.setItem(k,v)}catch{warn()}}
+function themeLabel(){$('theme').textContent=document.documentElement.classList.contains('dark')?'☀ 밝게':'☾ 어둡게'}
+themeLabel()
+$('theme').onclick=()=>{const dark=document.documentElement.classList.toggle('dark');themeLabel();write('lens-theme',dark?'dark':'light')}
 let past=[]
 try{const a=JSON.parse(read('ha_search_history','[]'));if(Array.isArray(a))past=a.filter(x=>typeof x==='string').slice(0,20)}catch{}
 function remember(){if(!raw())return;past=[raw(),...past.filter(x=>x!==raw())].slice(0,20);write('ha_search_history',JSON.stringify(past));s.hidden=true}
