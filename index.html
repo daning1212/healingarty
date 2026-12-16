@@ -188,10 +188,28 @@
                 <text x="56" y="55" font-size="8" textLength="70" lengthAdjust="spacingAndGlyphs">DICTIONARY</text>
               </svg>
             </div>
-            <div class="toy-copy"><h3>엘라리온어 사전</h3><p>카이란 세계의 공용어를 만나보세요. ‘셀루나’의 뜻을 찾거나 한국어로 엘라리온어를 검색할 수 있어요.</p></div>
+            <div class="toy-copy"><h3>엘라리온어 사전 <small style="color:var(--accent)">V1.0</small></h3><p>카이란 세계의 공용어를 만나보세요. ‘셀루나’의 뜻을 찾거나 한국어로 엘라리온어를 검색할 수 있어요.</p></div>
             <div class="toy-actions" style="grid-template-columns:1fr">
-              <a class="toy-play" href="https://daning1212.github.io/elarion-dictionary/" target="_blank" rel="noopener noreferrer">사전 열기 ↗</a>
+              <div style="display:flex;gap:4px;width:100%;justify-content:center;flex-wrap:wrap">
+                <button type="button" class="lens-popup" style="background:var(--accent);color:var(--bg);font-weight:700;border-radius:5px;border:0;cursor:pointer;padding:5px 7px;font-size:12px" aria-label="엘라리온어 사전 팝업으로 열기">팝업</button>
+                <a class="toy-play" style="padding:5px 7px;font-size:12px" href="https://daning1212.github.io/elarion-dictionary/" target="_blank" rel="noopener noreferrer" aria-label="엘라리온어 사전 새 탭에서 열기">새 탭 ↗</a>
+              </div>
               <button class="toy-copy-link" type="button" aria-live="polite">링크 복사</button>
+              <a href="toys/elarion-v1.html" download="elarion-v1.html" aria-label="엘라리온어 사전 다운로드" style="font-size:11px;color:var(--muted);white-space:nowrap">다운로드 ↓</a>
+            </div>
+          </article>
+          <article class="toy-card">
+            <div class="toy-preview" aria-hidden="true" style="background:#123632;padding:0">
+              <svg viewBox="0 0 112 65" style="width:100%;height:100%;display:block" fill="#cff576"><g><circle cx="42" cy="14" r="5" opacity="0.65"/><circle cx="56" cy="14" r="5" opacity="0.65"/><circle cx="70" cy="14" r="5" opacity="0.65"/><circle cx="42" cy="28" r="5" opacity="0.65"/><circle cx="56" cy="28" r="5" opacity="0.65"/><circle cx="70" cy="28" r="5" opacity="1"/></g><text x="56" y="51" fill="white" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs">LOCAL 6 LENS</text></svg>
+            </div>
+            <div class="toy-copy"><h3>LOCAL 6 LENS</h3><p>검색어 하나로 여섯 곳을 비교하고 촬영 메모를 남겨보세요. 인터넷 연결이 필요합니다. 검색 결과는 사용 중인 웹 브라우저의 새 탭에서 열립니다.</p></div>
+            <div class="toy-actions" style="grid-template-columns:1fr">
+              <div style="display:flex;gap:4px;width:100%;justify-content:center;flex-wrap:wrap">
+                <button type="button" class="lens-popup" style="background:var(--accent);color:var(--bg);font-weight:700;border-radius:5px;border:0;cursor:pointer;padding:5px 7px;font-size:12px" aria-label="LOCAL 6 LENS 팝업으로 열기">팝업</button>
+                <a class="toy-play" style="padding:5px 7px;font-size:12px" href="toys/local-6-lens.html" target="_blank" rel="noopener noreferrer" aria-label="LOCAL 6 LENS 새 탭에서 열기">새 탭 ↗</a>
+              </div>
+              <button class="toy-copy-link" type="button" aria-live="polite">링크 복사</button>
+              <a href="toys/local-6-lens.html" download="local-6-lens.html" aria-label="LOCAL 6 LENS 다운로드" style="font-size:11px;color:var(--muted);white-space:nowrap">다운로드 ↓</a>
             </div>
           </article>
           <article class="toy-card">
@@ -291,5 +309,16 @@
     <section class="container contact" id="contact"><p class="eyebrow">05 / LET’S MAKE SOMETHING</p><h2>어떤 이야기를<br><em>함께 만들까요?</em></h2><p>작업과 협업에 관한 이야기는<br>인스타그램 메시지로 편하게 보내주세요.</p><a class="button primary" href="https://www.instagram.com/healing_arty" target="_blank" rel="noopener noreferrer">Instagram에서 문의하기 ↗</a><span class="contact-note">프로필을 열고 메시지 버튼을 눌러주세요.</span></section>
   </main>
   <footer class="footer"><div class="container footer-content"><p>© <span id="year">2026</span> HealingArty <span lang="en" style="display:inline-block">· Business inquiries <a href="mailto:sadwar1001@naver.com">sadwar1001@naver.com</a></span></p><div><a href="https://www.youtube.com/@healingArty" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.instagram.com/healing_arty" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://github.com/daning1212" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#home">맨 위로 ↑</a></div></div></footer>
+<script>
+document.querySelectorAll('.lens-popup').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    const url=btn.parentElement.querySelector('a').href;
+    const win=window.open('about:blank','_blank','popup=yes,width=1140,height=860,resizable=yes,scrollbars=yes');
+    if(!win){alert('팝업이 차단됐습니다. 옆의 새 탭 버튼을 눌러 주세요.');return}
+    win.opener=null;
+    win.location.replace(url);
+  });
+});
+</script>
 </body>
 </html>
