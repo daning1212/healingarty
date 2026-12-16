@@ -26,9 +26,9 @@ html.dark{color-scheme:dark;background:#101b19}
 </style>
 <script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('lens-theme')!=='light')}catch{document.documentElement.classList.add('dark')}</script>
 <main><header><strong><svg width="34" height="30" viewBox="0 0 34 30" fill="#21453d" aria-hidden="true"><circle cx="5" cy="9" r="4"/><circle cx="15" cy="9" r="4"/><circle cx="25" cy="9" r="4"/><circle cx="5" cy="20" r="4"/><circle cx="15" cy="20" r="4"/><circle cx="25" cy="20" r="4" fill="#84b432"/></svg> Healing Arty</strong><button type="button" id="theme">☀ 밝게</button></header>
-<section><h1>LOCAL <span>6</span> LENS</h1><p>한 번 입력하고 여섯 곳에서 찾아보세요. 인터넷 연결이 필요합니다.<br>검색 결과는 사용 중인 웹 브라우저의 새 탭에서 열립니다.</p>
+<section><h1>LOCAL <span>6</span> LENS</h1><p>한 번 입력하고 여섯 곳에서 찾아보세요. 인터넷 연결이 필요합니다.<br>아래 01~06 카드의 첫 번째 검색 버튼이 각각 새 탭에서 열립니다. 카페와 통합 검색은 개별로 이용하세요.</p>
 <div id="search" class="line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
-<input id="q" type="search" maxlength="300" autocomplete="off" aria-label="검색어" placeholder="지역, 장소 또는 키워드"><button id="google">Google</button><button id="gemini" title="검색어 복사 후 Gemini 열기">✦ Gemini</button><button id="open">6곳 열기 ↗</button><div id="suggest" hidden></div></div>
+<input id="q" type="search" maxlength="300" autocomplete="off" aria-label="검색어" placeholder="지역, 장소 또는 키워드"><button id="google">Google</button><button id="gemini" title="검색어 복사 후 Gemini 열기">✦ Gemini</button><button id="open">6곳 새 탭 ↗</button><div id="suggest" hidden></div></div>
 <nav aria-label="추천 검색어" id="chips"></nav><div role="status" id="status"></div></section>
 <div class="grid" id="grid"></div>
 <div class="memo"><div class="top"><h2>촬영 메모</h2><div class="line"><input id="title" aria-label="파일 이름" maxlength="100"><small>.txt</small><button id="save">메모 저장 ↓</button></div></div><textarea rows="4" id="memo" aria-label="촬영 메모" placeholder="촬영 후보지, 참고 링크, 방문 시간 등을 기록하세요."></textarea><small id="local">메모는 이 브라우저에 자동 저장됩니다. 검색어와 날짜를 함께 보관하려면 메모 저장을 누르세요.</small></div>
@@ -65,8 +65,8 @@ let t=raw(),v=encodeURIComponent(t),tag=t.normalize().replace(/[^\p{L}\p{M}\p{N}
 let urls=[[n+'where=blog&query='+v+'&nso=so:dd',n+'ssc=tab.cafe.all&query='+v],[n+'where=video&query='+v,n+'query='+v],['https://www.tiktok.com/search?q='+v],[tag?'https://www.instagram.com/explore/tags/'+encodeURIComponent(tag)+'/':''],['https://www.youtube.com/results?search_query='+v+'+%23shorts'],['https://map.naver.com/p/search/'+v]]
 groups.forEach(({p,links},i)=>{p.textContent=p.title=!t?'검색어를 입력하세요':i===3?tag?'#'+tag:'해시태그에 쓸 문자가 없어요':t;links.forEach((a,j)=>{if(t&&urls[i][j])a.href=urls[i][j];else a.removeAttribute('href')})})
 for(let id of ['open','google','gemini'])$(id).disabled=!t
-$('open').textContent=(tag||!t?'6':'5')+'곳 열기 ↗'
-statusBox.textContent=t?'한꺼번에 열려면 이 사이트의 팝업을 허용해 주세요. Enter는 Google 검색입니다.':'검색어를 입력하면 링크가 준비됩니다.'
+$('open').textContent=(tag||!t?'6':'5')+'곳 새 탭 ↗'
+statusBox.textContent=t?'여러 탭이 열리지 않으면 이 사이트의 팝업을 허용하세요. Enter는 Google 검색입니다.':'검색어를 입력하면 링크가 준비됩니다.'
 write('cheongju_q',q.value)
 }
 function suggestions(){
@@ -80,16 +80,16 @@ q.oninput=()=>{refresh();suggestions()};q.onfocus=suggestions
 document.addEventListener('pointerdown',e=>{if(!s.contains(e.target)&&e.target!==q)s.hidden=true})
 document.addEventListener('focusin',e=>{if(!s.contains(e.target)&&e.target!==q)s.hidden=true})
 document.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return
-if(e.key==='Escape'){if(s.contains(e.target))q.focus();s.hidden=true}
+if(e.key==='Escape'&&!s.hidden){e.preventDefault();if(s.contains(e.target))q.focus();s.hidden=true}
 if(e.target===q&&e.key==='Enter')$('google').click()
 if(!s.hidden&&e.key==='ArrowDown'&&(e.target===q||s.contains(e.target))){e.preventDefault();(e.target===q?s.firstChild:e.target.nextSibling||s.firstChild)?.focus()}
 if(s.contains(e.target)&&e.key==='ArrowUp'){e.preventDefault();(e.target.previousSibling||q).focus()}})
 $('google').onclick=()=>{remember();window.open('https://www.google.com/search?q='+encodeURIComponent(raw()),'_blank','noopener,noreferrer')}
 $('gemini').onclick=()=>{remember();const t=raw();statusBox.textContent='검색어를 Gemini에 직접 붙여넣어 주세요.';navigator.clipboard?.writeText(t).then(()=>statusBox.textContent='검색어를 복사했어요. Gemini에 붙여넣으세요.').catch(()=>{});window.open('https://gemini.google.com/app','_blank','noopener,noreferrer')}
 $('open').onclick=()=>{remember();let count=0,total=0
-for(let {links:[a]} of groups){if(!a.hasAttribute('href'))continue;total++
-try{let w=window.open('about:blank','_blank');if(w){w.opener=null;w.location.replace(a.href);count++}}catch{}}
-statusBox.textContent=count===total?count+'곳을 열었습니다. 일부 서비스는 로그인이 필요합니다.':total+'곳 중 '+count+'곳을 열었습니다. 팝업을 허용하거나 아래에서 개별 검색하세요.'}
+for(const a of document.querySelectorAll('#grid .links a:first-child[href]')){total++
+try{let w=window.open(a.href,'_blank');if(w){count++;w.opener=null}}catch{}}
+statusBox.textContent=count===total?count+'곳의 검색 결과를 새 탭으로 요청했습니다. 일부 서비스는 로그인이 필요합니다.':total+'곳 중 '+count+'곳을 열었습니다. 팝업을 허용하거나 아래에서 개별 검색하세요.'}
 for(let [id,key,d] of [['title','cheongju_title','촬영메모'],['memo','cheongju_memo','']]){$(id).value=read(key,d);$(id).oninput=()=>write(key,$(id).value)}
 $('save').onclick=()=>{let a=document.createElement('a');a.download=($('title').value.trim().replace(/\.txt$/i,'').replace(/[\\/:*?"<>|]/g,'_')||'촬영메모')+'.txt';a.href=URL.createObjectURL(new Blob(['\uFEFF[검색어] '+raw()+'\n[작성일] '+new Date().toLocaleString('ko-KR')+'\n\n[메모]\n'+$('memo').value],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 q.value=read('cheongju_q','청주 선한영향력 가게');refresh()
